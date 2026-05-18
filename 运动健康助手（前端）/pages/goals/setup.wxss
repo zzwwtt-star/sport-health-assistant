@@ -1,0 +1,269 @@
+/* pages/goals/setup.wxss */
+page {
+  background-color: #f8f8f8;
+}
+
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+}
+
+.page-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+/* 卡片样式 */
+.section-card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 30rpx;
+  position: relative;
+  padding-left: 20rpx;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8rpx;
+  width: 8rpx;
+  height: 30rpx;
+  background-color: #1aad19;
+  border-radius: 4rpx;
+}
+
+/* 目标项样式 */
+.goal-item {
+  margin-bottom: 30rpx;
+}
+
+.goal-info {
+  margin-bottom: 15rpx;
+}
+
+.goal-name {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.goal-desc {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 滑块控制区样式 */
+.goal-control {
+  padding: 5rpx 10rpx;
+}
+
+.goal-slider {
+  margin: 15rpx 0;
+}
+
+.slider-range {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* 每周频率选择器样式 */
+.week-frequency {
+  display: flex;
+  justify-content: space-between;
+  margin: 20rpx 0 10rpx;
+}
+
+.week-day {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28rpx;
+  color: #666;
+  background-color: #f5f5f5;
+  transition: all 0.2s;
+}
+
+.week-day.active {
+  background-color: #1aad19;
+  color: #fff;
+}
+
+.frequency-label {
+  text-align: center;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 10rpx;
+}
+
+/* 体重输入样式 */
+.weight-input-container {
+  display: flex;
+  align-items: center;
+}
+
+.weight-input {
+  width: 200rpx;
+  height: 80rpx;
+  background-color: #f9f9f9;
+  border-radius: 8rpx;
+  padding: 0 30rpx;
+  margin-right: 15rpx;
+  font-size: 28rpx;
+}
+
+.weight-unit {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 目标类型样式 */
+.target-type-container {
+  margin-top: 30rpx;
+}
+
+.target-title {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.target-type-list {
+  display: flex;
+  justify-content: space-between;
+}
+
+.target-type-item {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  background-color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.target-type-item.active {
+  background-color: rgba(26, 173, 25, 0.1);
+  border: 2rpx solid #1aad19;
+}
+
+.target-icon {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 30rpx;
+  margin-bottom: 15rpx;
+}
+
+.lose-icon {
+  background-color: #ff5252;
+}
+
+.maintain-icon {
+  background-color: #ffb74d;
+}
+
+.gain-icon {
+  background-color: #4db6ac;
+}
+
+.muscle-icon {
+  background-color: #5c6bc0;
+}
+
+.target-name {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 运动类型选择样式 */
+.exercise-types {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -10rpx;
+}
+
+.exercise-type {
+  width: 145rpx;
+  height: 145rpx;
+  margin: 10rpx;
+  background-color: #f5f5f5;
+  border-radius: 12rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.exercise-type.active {
+  background-color: rgba(26, 173, 25, 0.1);
+  border: 2rpx solid #1aad19;
+}
+
+.exercise-icon {
+  width: 60rpx;
+  height: 60rpx;
+  margin-bottom: 10rpx;
+}
+
+.exercise-name {
+  font-size: 24rpx;
+  color: #666;
+}
+
+/* 可以保留这个样式以便兼容性，但不再使用 */
+.exercise-bg-icon {
+  width: 60rpx;
+  height: 60rpx;
+  margin-bottom: 10rpx;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+/* 按钮样式 */
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 20rpx 60rpx;
+}
+
+.btn-reset, .btn-save {
+  width: 45%;
+  height: 90rpx;
+  border-radius: 45rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+}
+
+.btn-reset {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+.btn-save {
+  background-color: #1aad19;
+  color: #fff;
+} 

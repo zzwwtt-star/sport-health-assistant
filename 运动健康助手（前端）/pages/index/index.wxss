@@ -1,0 +1,445 @@
+/**index.wxss**/
+page {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* pages/index/index.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #f8f8f8;
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+/* 顶部欢迎区域 */
+.welcome-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40rpx;
+}
+
+.welcome-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.greeting {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.date {
+  font-size: 28rpx;
+  color: #888;
+}
+
+.avatar-container {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4rpx solid #fff;
+  box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+}
+
+/* 今日运动数据概览 */
+.today-overview {
+  background-color: #fff;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+  padding: 30rpx;
+  margin-bottom: 40rpx;
+  display: flex;
+}
+
+.today-steps {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-right: 30rpx;
+  border-right: 1px solid #f0f0f0;
+}
+
+.step-circle-container {
+  position: relative;
+  width: 200rpx;
+  height: 200rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.step-circle {
+  width: 200rpx;
+  height: 200rpx;
+  position: absolute;
+}
+
+.step-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+
+.step-count {
+  font-size: 52rpx;
+  font-weight: bold;
+  color: #333;
+  margin-left: 35rpx;
+  margin-top:50rpx ;
+}
+
+.step-label {
+  font-size: 26rpx;
+  color: #666;
+  margin-left: 35rpx;
+  
+}
+
+.step-goal {
+  font-size: 24rpx;
+  color: #888;
+  margin-bottom: 10rpx;
+}
+
+.step-progress {
+  width: 100%;
+}
+
+.today-stats {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding-left: 30rpx;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.stat-value {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.stat-label {
+  font-size: 26rpx;
+  color: #666;
+  margin: 6rpx 0;
+}
+
+.stat-goal {
+  font-size: 22rpx;
+  color: #888;
+}
+
+/* 段落标题 */
+.section-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+  margin: 30rpx 0 20rpx;
+  position: relative;
+  padding-left: 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.section-title::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8rpx;
+  height: 32rpx;
+  background-color: #1aad19;
+  border-radius: 4rpx;
+}
+
+.section-title .date-range {
+  font-size: 24rpx;
+  font-weight: normal;
+  color: #888;
+  margin-left: 10rpx;
+}
+
+/* 今日运动计划 */
+.today-plans {
+  margin: 20rpx 0;
+  background-color: #fff;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.section-icon {
+  margin-right: 10rpx;
+  font-size: 36rpx;
+}
+
+.plan-content {
+  padding: 20rpx 0;
+}
+
+.plan-list {
+  max-height: 400rpx;
+  overflow-y: auto;
+}
+
+.plan-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  border-bottom: 1rpx solid #f9f9f9;
+}
+
+.plan-item:last-child {
+  border-bottom: none;
+}
+
+.plan-icon {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f2f8f2;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  font-size: 40rpx;
+}
+
+.plan-info {
+  flex: 1;
+}
+
+.plan-title {
+  font-size: 30rpx;
+  color: #333;
+  margin-bottom: 6rpx;
+}
+
+.plan-details {
+  display: flex;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.plan-time, .plan-calories {
+  margin-right: 20rpx;
+}
+
+.plan-arrow {
+  color: #999;
+  font-size: 28rpx;
+}
+
+.empty-plans {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.btn-create {
+  margin-top: 20rpx;
+  background-color: #1aad19;
+  color: white;
+  font-size: 28rpx;
+  padding: 10rpx 30rpx;
+  border-radius: 30rpx;
+}
+
+/* 健康数据统计 */
+.health-stats {
+  margin-bottom: 40rpx;
+}
+
+.stat-card {
+  background-color: #fff;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+  padding: 40rpx 30rpx;
+  display: flex;
+  justify-content: space-between;
+}
+
+.stat-card-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10rpx;
+  position: relative;
+}
+
+.stat-card-item:not(:last-child):after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 20%;
+  height: 60%;
+  width: 1px;
+  background-color: #f0f0f0;
+}
+
+.stat-card-value {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15rpx;
+}
+
+.stat-card-label {
+  font-size: 26rpx;
+  color: #888;
+}
+
+/* 快捷操作入口 */
+.quick-actions {
+  background-color: #fff;
+  border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+  padding: 30rpx;
+  display: flex;
+  justify-content: space-between;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 25%;
+}
+
+.action-icon {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 16rpx;
+  font-size: 48rpx;
+  color: white;
+}
+
+.icon-record {
+  background: linear-gradient(135deg, #ff9a9e, #ff6a88);
+}
+
+.icon-plan {
+  background: linear-gradient(135deg, #29bdd9, #276ace);
+}
+
+.icon-stats {
+  background: linear-gradient(135deg, #ffd3a5, #fd7e14);
+}
+
+.icon-goal {
+  background: linear-gradient(135deg, #43e97b, #38f9d7);
+}
+
+.action-label {
+  font-size: 26rpx;
+  color: #555;
+}
+
+/* 图标字体 */
+.icon-record::before {
+  content: "📝";
+}
+
+.icon-plan::before {
+  content: "📅";
+}
+
+.icon-stats::before {
+  content: "📊";
+}
+
+.icon-goal::before {
+  content: "🎯";
+}
+
+/* 添加同步状态样式 */
+.sync-status {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(26, 173, 25, 0.1);
+  padding: 10rpx 0;
+  border-radius: 10rpx;
+  margin-bottom: 20rpx;
+}
+
+.sync-icon {
+  width: 40rpx;
+  height: 40rpx;
+  border: 4rpx solid #f3f3f3;
+  border-top: 4rpx solid #1aad19;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 20rpx;
+}
+
+.sync-text {
+  font-size: 24rpx;
+  color: #1aad19;
+}
+
+/* 添加打卡按钮样式 */
+.check-in-btn {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 8rpx;
+  border: 2rpx solid #ccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-left: 20rpx;
+  background-color: #f8f8f8;
+}
+
+.check-in-btn.checked {
+  background-color: #00c853;
+  border-color: #00c853;
+}
+
+.check-icon {
+  color: white;
+  font-size: 26rpx;
+  font-weight: bold;
+}

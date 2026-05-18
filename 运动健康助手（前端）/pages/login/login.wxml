@@ -1,0 +1,58 @@
+<!-- pages/login/login.wxml -->
+<view class="login-container">
+  <view class="content">
+    <view class="header">
+      <image class="logo" src="{{logo}}" mode="aspectFit"></image>
+      <view class="app-title">运动健康助手</view>
+      <view class="app-slogan">您的专属健康管理专家</view>
+    </view>
+    
+    <view class="features">
+      <view class="feature-item">
+        <view class="feature-icon icon-target"></view>
+        <view class="feature-text">
+          <view class="feature-title">个性化计划</view>
+          <view class="feature-desc">为您定制专属运动计划</view>
+        </view>
+      </view>
+      
+      <view class="feature-item">
+        <view class="feature-icon icon-analysis"></view>
+        <view class="feature-text">
+          <view class="feature-title">数据分析</view>
+          <view class="feature-desc">全面分析您的运动数据</view>
+        </view>
+      </view>
+      
+      <view class="feature-item">
+        <view class="feature-icon icon-report"></view>
+        <view class="feature-text">
+          <view class="feature-title">健康报告</view>
+          <view class="feature-desc">定期提供健康评估报告</view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="login-btn-area">
+      <button class="login-btn" 
+              hover-class="login-btn-hover" 
+              loading="{{isLoading}}"
+              bindtap="handleLogin">
+        微信一键登录
+      </button>
+      
+      <!-- 测试账号登录按钮，仅在开发环境中显示 -->
+      <button wx:if="{{isDev}}" 
+              class="test-login-btn" 
+              hover-class="test-login-btn-hover" 
+              loading="{{isLoading}}"
+              bindtap="handleTestLogin">
+        测试账号登录
+      </button>
+      
+      <view class="privacy-tip">
+        登录即表示您同意<text class="link">《用户协议》</text>和<text class="link">《隐私政策》</text>
+      </view>
+    </view>
+  </view>
+</view> 

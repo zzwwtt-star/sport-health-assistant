@@ -1,0 +1,149 @@
+<!--index.wxml-->
+<view class="container {{loading ? 'loading' : ''}}">
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="loading-icon"></view>
+    <view class="loading-text">加载中...</view>
+  </view>
+  
+  <view wx:else class="content">
+    <!-- 同步状态提示 -->
+    <view wx:if="{{isSyncing}}" class="sync-status">
+      <view class="sync-icon"></view>
+      <view class="sync-text">正在同步微信运动数据...</view>
+    </view>
+    
+    <!-- 顶部欢迎区 -->
+    <view class="welcome-section">
+      <view class="welcome-text">
+        <text class="greeting">你好，{{userInfo.username || '健康达人'}}</text>
+        <text class="date">{{todayData.date}} {{todayData.weekday}}</text>
+      </view>
+      <view class="avatar-container" bindtap="navigateToMyInfo">
+        <image class="avatar" src="{{userInfo.displayAvatar || userInfo.avatar || '/static/images/default-avatar.png'}}" mode="aspectFill" binderror="onImageError" data-type="avatar"></image>
+      </view>
+    </view>
+
+    <!-- 今日运动数据概览 -->
+    <view class="today-overview">
+      <view class="today-steps">
+        <view class="step-circle-container">
+          <canvas class="step-circle" canvas-id="stepCircle"></canvas>
+          <view class="step-info">
+            <text class="step-count">{{todayData.steps}}</text>
+            <text class="step-label">步数</text>
+          </view>
+        </view>
+        <view class="step-goal">目标 {{todayData.stepGoal}} 步</view>
+        <view class="step-progress">
+          <progress percent="{{stepCircle.percent}}" stroke-width="3" activeColor="#1aad19" backgroundColor="#eee" />
+        </view>
+      </view>
+
+      <view class="today-stats">
+        <view class="stat-item">
+          <view class="stat-value">{{todayData.calories}}</view>
+          <view class="stat-label">卡路里</view>
+          <view class="stat-goal">目标 {{todayData.calorieGoal}}</view>
+        </view>
+        <view class="stat-item">
+          <view class="stat-value">{{todayData.exerciseMinutes}}</view>
+          <view class="stat-label">运动时长</view>
+          <view class="stat-goal">单位(分钟)</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 今日运动计划 -->
+    <view class="section today-plans">
+      <view class="section-title">
+        <text>今日运动计划</text>
+      </view>
+      <view class="plan-content">
+        <!-- 今日计划列表 -->
+        <block wx:if="{{todayPlans && todayPlans.length > 0}}">
+          <view class="plan-list">
+            <view class="plan-item" wx:for="{{todayPlans}}" wx:key="id" data-id="{{item.id}}">
+              <view class="plan-icon">
+                <!-- 根据运动类型显示不同图标 -->
+                <text wx:if="{{item.exerciseType === '跑步'}}">🏃‍♂️</text>
+                <text wx:elif="{{item.exerciseType === '步行'}}">🚶‍♂️</text>
+                <text wx:elif="{{item.exerciseType === '骑行'}}">🚴‍♂️</text>
+                <text wx:elif="{{item.exerciseType === '游泳'}}">🏊‍♂️</text>
+                <text wx:elif="{{item.exerciseType === '篮球'}}">🏀</text>
+                <text wx:elif="{{item.exerciseType === '足球'}}">⚽</text>
+                <text wx:elif="{{item.exerciseType === '羽毛球'}}">🏸</text>
+                <text wx:elif="{{item.exerciseType === '健身'}}">💪</text>
+                <text wx:elif="{{item.exerciseType === '瑜伽'}}">🧘‍♀️</text>
+                <text wx:elif="{{item.exerciseType === '拉伸'}}">🤸‍♂️</text>
+                <text wx:elif="{{item.exerciseType === '健走'}}">🚶</text>
+                <text wx:elif="{{item.exerciseType === '跳绳'}}">⭕</text>
+                <text wx:else>🎯</text>
+              </view>
+              <view class="plan-info">
+                <view class="plan-title">{{item.exerciseType}}</view>
+                <view class="plan-details">
+                  <text class="plan-time">{{item.duration}}分钟</text>
+                  <text class="plan-calories">{{item.calories}}千卡</text>
+                </view>
+              </view>
+              <view class="plan-arrow">
+              </view>
+              <view class="check-in-btn {{item.completed ? 'checked' : ''}}" catch:tap="checkInExercise" data-id="{{item.id}}" data-index="{{index}}">
+                <text class="check-icon" wx:if="{{item.completed}}">✓</text>
+              </view>
+            </view>
+          </view>
+        </block>
+        
+        <!-- 无计划时的状态 -->
+        <view class="empty-plans" wx:else>
+          <text>今天还没有运动计划哦</text>
+          <button class="btn-create" bindtap="navigateToPlans">生成计划</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 健康数据统计 -->
+    <view class="section-title">
+      <text>本周健康数据</text>
+      <text class="date-range" wx:if="{{healthStats.weekRange}}">({{healthStats.weekRange}})</text>
+    </view>
+    <view class="health-stats">
+      <view class="stat-card">
+        <view class="stat-card-item">
+          <view class="stat-card-value">{{healthStats.weekSteps}}</view>
+          <view class="stat-card-label">总步数</view>
+        </view>
+        <view class="stat-card-item">
+          <view class="stat-card-value">{{healthStats.weekCalories}}</view>
+          <view class="stat-card-label">卡路里</view>
+        </view>
+        <view class="stat-card-item">
+          <view class="stat-card-value">{{healthStats.weekExerciseMinutes}}</view>
+          <view class="stat-card-label">运动时长</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快捷操作入口 -->
+    <view class="section-title">快捷操作</view>
+    <view class="quick-actions">
+      <view class="action-item" bindtap="navigateToRecordExercise">
+        <view class="action-icon icon-record"></view>
+        <view class="action-label">记录运动</view>
+      </view>
+      <view class="action-item" bindtap="navigateToPlans">
+        <view class="action-icon icon-plan"></view>
+        <view class="action-label">我的计划</view>
+      </view>
+      <view class="action-item" bindtap="navigateToStats">
+        <view class="action-icon icon-stats"></view>
+        <view class="action-label">数据统计</view>
+      </view>
+      <view class="action-item" bindtap="navigateToGoals">
+        <view class="action-icon icon-goal"></view>
+        <view class="action-label">设定目标</view>
+      </view>
+    </view>
+  </view>
+</view>

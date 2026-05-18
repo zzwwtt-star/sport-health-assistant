@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "运动历史记录",
+  "navigationStyle": "default",
+  "backgroundColor": "#f8f8f8",
+  "backgroundTextStyle": "dark",
+  "enablePullDownRefresh": true,
+  "usingComponents": {}
+}

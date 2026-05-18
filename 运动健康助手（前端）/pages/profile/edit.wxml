@@ -1,0 +1,76 @@
+<!-- pages/profile/edit.wxml -->
+<view class="profile-edit-container">
+  <view class="header">
+    <view class="title">完善个人资料</view>
+    <view class="subtitle">帮助我们为您提供更准确的健康建议</view>
+  </view>
+
+  <view class="form-container">
+    <!-- 姓名 -->
+    <view class="form-item">
+      <view class="form-label">您的姓名</view>
+      <input class="form-input" 
+             type="text" 
+             placeholder="请输入您的姓名" 
+             value="{{userInfo.username}}" 
+             bindinput="onUsernameInput" />
+    </view>
+
+    <!-- 性别 -->
+    <view class="form-item">
+      <view class="form-label">性别</view>
+      <picker class="form-picker" 
+              mode="selector" 
+              range="{{genderOptions}}" 
+              value="{{genderIndex}}" 
+              bindchange="onGenderChange">
+        <view class="picker-value">{{userInfo.gender}}</view>
+      </picker>
+    </view>
+
+    <!-- 年龄 -->
+    <view class="form-item">
+      <view class="form-label">年龄</view>
+      <picker class="form-picker" 
+              mode="selector" 
+              range="{{ageArray}}" 
+              value="{{ageIndex}}" 
+              bindchange="onAgeChange">
+        <view class="picker-value">{{userInfo.age}} 岁</view>
+      </picker>
+    </view>
+
+    <!-- 身高 -->
+    <view class="form-item">
+      <view class="form-label">身高</view>
+      <picker class="form-picker" 
+              mode="selector" 
+              range="{{heightArray}}" 
+              value="{{heightIndex}}" 
+              bindchange="onHeightChange">
+        <view class="picker-value">{{userInfo.height}} 厘米</view>
+      </picker>
+    </view>
+
+    <!-- 体重 -->
+    <view class="form-item">
+      <view class="form-label">体重</view>
+      <picker class="form-picker" 
+              mode="selector" 
+              range="{{weightArray}}" 
+              value="{{weightIndex}}" 
+              bindchange="onWeightChange">
+        <view class="picker-value">{{userInfo.weight}} 公斤</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="form-tips">
+    您的个人信息将被严格保密，仅用于为您提供个性化的健康建议。
+  </view>
+
+  <button class="submit-btn" 
+          loading="{{isSubmitting}}" 
+          disabled="{{isSubmitting}}" 
+          bindtap="submitForm">保存信息</button>
+</view> 

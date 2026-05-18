@@ -1,0 +1,296 @@
+/* pages/report/view.wxss */
+page {
+  background-color: #f8f8f8;
+  --primary-color: #1aad19;
+  --text-main: #333333;
+  --text-secondary: #666666;
+  --text-light: #999999;
+  --bg-white: #ffffff;
+  --border-light: #eeeeee;
+  --shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+  --radius: 16rpx;
+}
+
+.container {
+  padding: 30rpx;
+  min-height: 100vh;
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.loading-spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid #f3f3f3;
+  border-top: 6rpx solid var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 40rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  margin-bottom: 20rpx;
+}
+
+.loading-tip {
+  font-size: 24rpx;
+  color: var(--text-light);
+  margin-top: 20rpx;
+  text-align: center;
+}
+
+/* 流式生成进度条 */
+.progress-container {
+  width: 90%;
+  margin: 30rpx 0;
+}
+
+.progress-bar {
+  height: 8rpx;
+  background-color: #eaeaea;
+  border-radius: 8rpx;
+  overflow: hidden;
+  margin-bottom: 10rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--primary-color);
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 24rpx;
+  color: var(--text-light);
+  text-align: right;
+}
+
+/* 实时预览区域 */
+.stream-preview {
+  width: 90%;
+  background-color: var(--bg-white);
+  border-radius: var(--radius);
+  padding: 30rpx;
+  margin: 30rpx 0;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.preview-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 15rpx;
+  padding-bottom: 10rpx;
+  border-bottom: 1rpx dashed var(--border-light);
+}
+
+.preview-content {
+  font-size: 28rpx;
+  color: var(--text-main);
+  line-height: 1.8;
+  padding: 10rpx;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.preview-scroll {
+  height: 700rpx; /* 设置固定高度 */
+  width: 100%;
+}
+
+/* 错误状态 */
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100rpx 0;
+}
+
+.error-text {
+  font-size: 28rpx;
+  color: #ff6b6b;
+  margin: 30rpx 0 10rpx;
+  text-align: center;
+}
+
+.error-tip {
+  font-size: 24rpx;
+  color: var(--text-light);
+  margin: 0 30rpx 20rpx;
+  text-align: center;
+  max-width: 90%;
+}
+
+.error-suggestion {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  margin: 0 30rpx 30rpx;
+  text-align: center;
+  max-width: 90%;
+  font-style: italic;
+}
+
+.action-btns {
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+}
+
+.retry-btn {
+  margin-bottom: 20rpx;
+  background-color: var(--color-primary);
+  color: #fff;
+  border-radius: 50rpx;
+  width: 100%;
+}
+
+.back-btn {
+  background-color: var(--color-secondary);
+  color: #333;
+  border-radius: 50rpx;
+  width: 100%;
+}
+
+/* 报告内容样式 */
+.report-container {
+  background-color: var(--bg-white);
+  border-radius: var(--radius);
+  padding: 40rpx;
+  box-shadow: var(--shadow);
+  margin-bottom: 40rpx;
+}
+
+.report-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid var(--border-light);
+}
+
+.report-date text {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.report-date .date {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  font-weight: normal;
+  color: var(--text-light);
+}
+
+/* 报告内容区域 */
+.report-content {
+  padding: 20rpx 30rpx;
+  margin-bottom: 30rpx;
+  font-size: 28rpx;
+  color: var(--text-main);
+  line-height: 1.8;
+}
+
+/* 报告ID样式 */
+.report-id {
+  text-align: center;
+  margin-top: 20rpx;
+  padding-top: 20rpx;
+  border-top: 1rpx dashed var(--border-light);
+}
+
+.report-id-text {
+  font-size: 24rpx;
+  color: var(--text-light);
+}
+
+/* Markdown样式覆盖 */
+.report-content h1, 
+.report-content h2,
+.report-content h3,
+.report-content h4,
+.report-content h5,
+.report-content h6 {
+  margin-top: 30rpx;
+  margin-bottom: 20rpx;
+  font-weight: bold;
+  color: var(--text-main);
+}
+
+.report-content h1 {
+  font-size: 40rpx;
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.report-content h2 {
+  font-size: 34rpx;
+  color: var(--primary-color);
+  padding-bottom: 16rpx;
+  border-bottom: 1px solid var(--border-light);
+  margin-top: 50rpx;
+}
+
+.report-content h3 {
+  font-size: 32rpx;
+}
+
+.report-content p {
+  margin-bottom: 20rpx;
+}
+
+.report-content ol,
+.report-content ul {
+  padding-left: 40rpx;
+  margin-bottom: 20rpx;
+}
+
+.report-content li {
+  margin-bottom: 10rpx;
+}
+
+/* 底部操作按钮 */
+.report-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 60rpx;
+  padding-top: 30rpx;
+  border-top: 1rpx solid var(--border-light);
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary-color);
+  color: white;
+  font-size: 28rpx;
+  border-radius: 40rpx;
+  padding: 16rpx 60rpx;
+  box-shadow: 0 4rpx 12rpx rgba(26, 173, 25, 0.3);
+}
+
+.action-btn::after {
+  display: none;
+}
+
+.action-btn text {
+  font-size: 28rpx;
+  color: white;
+} 

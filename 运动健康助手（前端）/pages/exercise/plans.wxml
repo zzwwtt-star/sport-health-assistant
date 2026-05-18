@@ -1,0 +1,68 @@
+<!--pages/exercise/plans.wxml-->
+<view class="container">
+  <!-- 日期选择器 -->
+  <scroll-view class="date-selector" scroll-x="true" scroll-into-view="date-{{todayIndex}}" show-scrollbar="false">
+    <view class="date-list">
+      <view 
+        class="date-item {{item.selected ? 'selected' : ''}} {{item.isToday ? 'today' : ''}}" 
+        wx:for="{{dateRange}}" 
+        wx:key="day"
+        id="date-{{index}}"
+        data-index="{{index}}"
+        bindtap="selectDate">
+        <view class="date-day">{{item.day}}</view>
+        <view class="date-weekday">周{{item.weekday}}</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 选中日期显示 -->
+  <view class="selected-date">
+    <view class="date-text">日期：{{formattedDate}}</view>
+    <!-- 添加删除当天所有计划的按钮 -->
+    <view class="delete-all-btn" bindtap="deleteAllPlans" wx:if="{{plansForSelectedDate.length > 0}}">
+      <text class="delete-all-text">清空今日计划</text>
+    </view>
+  </view>
+
+  <!-- 计划列表 -->
+  <view class="plans-container">
+    <view class="section-title">
+      <text class="icon">📋</text>
+      <text>今日运动计划：</text>
+    </view>
+
+    <!-- 加载指示器 -->
+    <view class="loading" wx:if="{{loading || generating}}">
+      <view class="loading-spinner"></view>
+      <text>{{generating ? '智能生成计划中...' : '加载中...'}}</text>
+    </view>
+
+    <!-- 计划列表 -->
+    <view class="plan-list" wx:else>
+      <block wx:if="{{plansForSelectedDate.length > 0}}">
+        <view class="plan-item" wx:for="{{plansForSelectedDate}}" wx:key="id">
+          <view class="plan-icon">
+            <text>{{exerciseIcons[item.exerciseType] || '🎯'}}</text>
+          </view>
+          <view class="plan-info">
+            <view class="plan-name">{{item.exerciseType}}</view>
+            <view class="plan-details">
+              <text class="plan-duration">{{item.duration}} 分钟</text>
+              <text class="plan-calories">目标消耗 {{item.calories}} 千卡</text>
+            </view>
+          </view>
+          <view class="check-in-btn {{item.completed ? 'checked' : ''}}" catch:tap="checkInExercise" data-id="{{item.id}}" data-index="{{index}}">
+            <text class="check-icon" wx:if="{{item.completed}}">✓</text>
+          </view>
+        </view>
+      </block>
+
+      <!-- 空状态 -->
+      <view class="empty-plans" wx:else>
+        <text>当前日期暂无运动计划</text>
+        <button class="btn-create" bindtap="generatePlans">添加计划</button>
+      </view>
+    </view>
+  </view>
+</view>

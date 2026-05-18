@@ -1,0 +1,186 @@
+/* pages/exercise/record.wxss */
+page {
+  background-color: #f8f8f8;
+}
+
+.container {
+  padding: 30rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.page-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  margin-bottom: 40rpx;
+  text-align: center;
+}
+
+.form-container {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  margin-bottom: 50rpx;
+}
+
+/* 今日步数显示 */
+.today-steps {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 30rpx;
+  background-color: #f0f8ff;
+  border-radius: 10rpx;
+  margin-bottom: 30rpx;
+}
+
+.steps-label {
+  color: #888;
+}
+
+.steps-count {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1aad19;
+}
+
+/* 表单项样式 */
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 15rpx;
+}
+
+/* Picker 样式 */
+.picker-content {
+  position: relative;
+  height: 80rpx;
+  background-color: #f9f9f9;
+  border-radius: 8rpx;
+  padding: 0 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.picker-arrow {
+  width: 20rpx;
+  height: 20rpx;
+  border-right: 2rpx solid #999;
+  border-bottom: 2rpx solid #999;
+  transform: rotate(45deg);
+}
+
+.placeholder {
+  color: #999;
+}
+
+/* 运动类型显示 */
+.exercise-type-info {
+  display: flex;
+  align-items: center;
+}
+
+.exercise-icon {
+  width: 50rpx;
+  height: 50rpx;
+  margin-right: 20rpx;
+}
+
+/* 时间选择行 */
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.time-picker {
+  flex: 1;
+}
+
+.time-divider {
+  padding: 0 20rpx;
+  margin-top: 30rpx;
+  color: #999;
+}
+
+/* 输入框样式 */
+.input-control {
+  height: 80rpx;
+  background-color: #f9f9f9;
+  border-radius: 8rpx;
+  padding: 0 30rpx;
+}
+
+/* 卡路里显示 */
+.calories-display {
+  border-top: 1rpx solid #f0f0f0;
+  border-bottom: 1rpx solid #f0f0f0;
+  padding: 20rpx 0;
+}
+
+.calories-value {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #ff6b6b;
+}
+
+/* 文本域样式 */
+.textarea-control {
+  background-color: #f9f9f9;
+  border-radius: 8rpx;
+  padding: 20rpx 30rpx;
+  width: auto;
+  height: 180rpx;
+}
+
+/* 底部按钮组 - 垂直排列 */
+.buttons-container {
+  display: flex;
+  flex-direction: column;
+  padding: 0rpx 30rpx 30rpx;
+  margin-top: 0rpx;
+}
+
+.btn-save, .btn-view {
+  width: 85%;
+  height: 90rpx;
+  border-radius: 45rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  margin: 0 auto;
+  margin-bottom: 20rpx;
+}
+
+.btn-save {
+  background-color: #1aad19 !important;
+  color: #fff !important;
+}
+
+.btn-save[disabled] {
+  background-color: #8fd899 !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.btn-save:active {
+  transform: scale(0.98);
+  background-color: #179b16;
+}
+
+.btn-view {
+  background-color: #ffffff;
+  color: #666;
+  border: 1rpx solid #ddd;
+}
+
+.btn-view:active {
+  background-color: #f5f5f5;
+  transform: scale(0.98);
+} 

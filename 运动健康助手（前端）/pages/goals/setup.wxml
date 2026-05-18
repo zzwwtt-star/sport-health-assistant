@@ -1,0 +1,209 @@
+<!--pages/goals/setup.wxml-->
+<view class="container">
+  <view class="page-title">设定运动目标</view>
+  
+  <view class="section-card">
+    <view class="section-title">每日目标</view>
+    
+    <view class="goal-item">
+      <view class="goal-info">
+        <view class="goal-name">每日运动时长</view>
+        <view class="goal-desc">推荐每天至少坚持30分钟运动</view>
+      </view>
+      <view class="goal-control">
+        <slider 
+          class="goal-slider" 
+          min="10" 
+          max="180" 
+          step="5" 
+          value="{{dailyDuration}}" 
+          activeColor="#1aad19" 
+          backgroundColor="#eee" 
+          block-size="24" 
+          show-value="{{true}}" 
+          bindchange="onDailyDurationChange"
+        ></slider>
+        <view class="slider-range">
+          <text>10分钟</text>
+          <text>180分钟</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="goal-item">
+      <view class="goal-info">
+        <view class="goal-name">每日消耗热量</view>
+        <view class="goal-desc">根据体重和运动量设定</view>
+      </view>
+      <view class="goal-control">
+        <slider 
+          class="goal-slider" 
+          min="100" 
+          max="1000" 
+          step="50" 
+          value="{{dailyCalories}}" 
+          activeColor="#ff6b6b" 
+          backgroundColor="#eee" 
+          block-size="24" 
+          show-value="{{true}}"
+          bindchange="onDailyCaloriesChange"
+        ></slider>
+        <view class="slider-range">
+          <text>100千卡</text>
+          <text>1000千卡</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="goal-item">
+      <view class="goal-info">
+        <view class="goal-name">每日步数</view>
+        <view class="goal-desc">建议成年人每天8000-10000步</view>
+      </view>
+      <view class="goal-control">
+        <slider 
+          class="goal-slider" 
+          min="3000" 
+          max="20000" 
+          step="1000" 
+          value="{{dailySteps}}" 
+          activeColor="#4a90e2" 
+          backgroundColor="#eee" 
+          block-size="24" 
+          show-value="{{true}}"
+          bindchange="onDailyStepsChange"
+        ></slider>
+        <view class="slider-range">
+          <text>3000步</text>
+          <text>20000步</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="section-card">
+    <view class="section-title">每周目标</view>
+    
+    <view class="goal-item">
+      <view class="goal-info">
+        <view class="goal-name">每周运动次数</view>
+        <view class="goal-desc">推荐每周至少运动3-5次</view>
+      </view>
+      <view class="week-frequency">
+        <view 
+          class="week-day {{weeklyFrequency == 1 ? 'active' : ''}}" 
+          bindtap="selectFrequency" 
+          data-value="1">1</view>
+        <view 
+          class="week-day {{weeklyFrequency == 2 ? 'active' : ''}}" 
+          bindtap="selectFrequency" 
+          data-value="2">2</view>
+        <view 
+          class="week-day {{weeklyFrequency == 3 ? 'active' : ''}}" 
+          bindtap="selectFrequency" 
+          data-value="3">3</view>
+        <view 
+          class="week-day {{weeklyFrequency == 4 ? 'active' : ''}}" 
+          bindtap="selectFrequency" 
+          data-value="4">4</view>
+        <view 
+          class="week-day {{weeklyFrequency == 5 ? 'active' : ''}}" 
+          bindtap="selectFrequency" 
+          data-value="5">5</view>
+        <view 
+          class="week-day {{weeklyFrequency == 6 ? 'active' : ''}}" 
+          bindtap="selectFrequency" 
+          data-value="6">6</view>
+        <view 
+          class="week-day {{weeklyFrequency == 7 ? 'active' : ''}}" 
+          bindtap="selectFrequency" 
+          data-value="7">7</view>
+      </view>
+      <view class="frequency-label">次/周</view>
+    </view>
+  </view>
+  
+  <view class="section-card">
+    <view class="section-title">健康目标</view>
+    
+    <view class="goal-item">
+      <view class="goal-info">
+        <view class="goal-name">目标体重</view>
+        <view class="goal-desc">设定一个合理的体重目标</view>
+      </view>
+      <view class="weight-input-container">
+        <input 
+          type="digit" 
+          class="weight-input" 
+          value="{{targetWeight}}" 
+          placeholder="输入体重" 
+          bindinput="onTargetWeightChange"
+        />
+        <text class="weight-unit">公斤</text>
+      </view>
+    </view>
+    
+    <view class="target-type-container">
+      <view class="target-title">目标类型</view>
+      <view class="target-type-list">
+        <view 
+          class="target-type-item {{goalType == 'lose' ? 'active' : ''}}" 
+          bindtap="selectGoalType" 
+          data-type="lose">
+          <view class="target-icon lose-icon"></view>
+          <view class="target-name">减重</view>
+        </view>
+        <view 
+          class="target-type-item {{goalType == 'maintain' ? 'active' : ''}}" 
+          bindtap="selectGoalType" 
+          data-type="maintain">
+          <view class="target-icon maintain-icon"></view>
+          <view class="target-name">保持</view>
+        </view>
+        <view 
+          class="target-type-item {{goalType == 'gain' ? 'active' : ''}}" 
+          bindtap="selectGoalType" 
+          data-type="gain">
+          <view class="target-icon gain-icon"></view>
+          <view class="target-name">增重</view>
+        </view>
+        <view 
+          class="target-type-item {{goalType == 'muscle' ? 'active' : ''}}" 
+          bindtap="selectGoalType" 
+          data-type="muscle">
+          <view class="target-icon muscle-icon"></view>
+          <view class="target-name">增肌</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  
+  <view class="section-card">
+    <view class="section-title">喜好的运动类型</view>
+    <view class="exercise-types">
+      <view 
+        class="exercise-type {{item.selected ? 'active' : ''}}" 
+        wx:for="{{exerciseTypes}}" 
+        wx:key="id"
+        bindtap="toggleExerciseType" 
+        data-id="{{item.id}}">
+        <image wx:if="{{item.id === 1}}" class="exercise-icon" src="/static/images/exercise-walking.png" mode="aspectFit"></image>
+        <image wx:elif="{{item.id === 2}}" class="exercise-icon" src="/static/images/exercise-running.png" mode="aspectFit"></image>
+        <image wx:elif="{{item.id === 3}}" class="exercise-icon" src="/static/images/exercise-swimming.png" mode="aspectFit"></image>
+        <image wx:elif="{{item.id === 4}}" class="exercise-icon" src="/static/images/exercise-basketball.png" mode="aspectFit"></image>
+        <image wx:elif="{{item.id === 5}}" class="exercise-icon" src="/static/images/exercise-football.png" mode="aspectFit"></image>
+        <image wx:elif="{{item.id === 6}}" class="exercise-icon" src="/static/images/exercise-cycling.png" mode="aspectFit"></image>
+        <image wx:elif="{{item.id === 7}}" class="exercise-icon" src="/static/images/exercise-skip.png" mode="aspectFit"></image>
+        <image wx:elif="{{item.id === 8}}" class="exercise-icon" src="/static/images/exercise-badminton.png" mode="aspectFit"></image>
+        <image wx:elif="{{item.id === 9}}" class="exercise-icon" src="/static/images/exercise-fitness.png" mode="aspectFit"></image>
+        <image wx:else class="exercise-icon" src="/static/images/default-avatar.png" mode="aspectFit"></image>
+        <text class="exercise-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+  
+  <view class="button-group">
+    <button class="btn-reset" bindtap="resetGoals">重置目标</button>
+    <button class="btn-save" bindtap="saveGoals">保存目标</button>
+  </view>
+</view> 

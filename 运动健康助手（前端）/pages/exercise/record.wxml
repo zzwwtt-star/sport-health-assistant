@@ -1,0 +1,94 @@
+<!--pages/exercise/record.wxml-->
+<view class="container">
+  <view class="page-title">记录运动</view>
+  
+  <view class="form-container">
+    <!-- 今日步数显示 -->
+    <view class="today-steps">
+      <text class="steps-label">今日步数</text>
+      <text class="steps-count">{{todaySteps}}</text>
+    </view>
+    
+    <!-- 运动类型选择 -->
+    <view class="form-item">
+      <view class="form-label">运动类型</view>
+      <picker bindchange="onExerciseTypeChange" value="{{index}}" range="{{exerciseTypes}}" range-key="name" disabled="{{loading}}">
+        <view class="picker-content">
+          <block wx:if="{{selectedExerciseType}}">
+            <view class="exercise-type-info">
+              <text>{{selectedExerciseType.name}}</text>
+            </view>
+          </block>
+          <block wx:else>
+            <text class="placeholder">请选择运动类型</text>
+          </block>
+          <view class="picker-arrow"></view>
+        </view>
+      </picker>
+    </view>
+    
+    <!-- 运动日期选择 -->
+    <view class="form-item">
+      <view class="form-label">日期</view>
+      <picker mode="date" bindchange="onDateChange" value="{{exerciseDate}}">
+        <view class="picker-content">
+          <text>{{exerciseDate}}</text>
+          <view class="picker-arrow"></view>
+        </view>
+      </picker>
+    </view>
+    
+    <!-- 运动时间选择 -->
+    <view class="form-item time-row">
+      <view class="time-picker">
+        <view class="form-label">开始时间</view>
+        <picker mode="time" bindchange="onStartTimeChange" value="{{startTime}}">
+          <view class="picker-content">
+            <text>{{startTime}}</text>
+            <view class="picker-arrow"></view>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="time-divider">至</view>
+      
+      <view class="time-picker">
+        <view class="form-label">结束时间</view>
+        <picker mode="time" bindchange="onEndTimeChange" value="{{endTime}}">
+          <view class="picker-content">
+            <text>{{endTime}}</text>
+            <view class="picker-arrow"></view>
+          </view>
+        </picker>
+      </view>
+    </view>
+    
+    <!-- 运动时长输入 -->
+    <view class="form-item">
+      <view class="form-label">持续时间 (分钟)</view>
+      <input type="number" value="{{duration}}" bindinput="onDurationChange" class="input-control" />
+    </view>
+    
+    <!-- 消耗卡路里显示 -->
+    <view class="form-item calories-display">
+      <view class="form-label">消耗卡路里</view>
+      <view class="calories-value">{{calories}}</view>
+    </view>
+    
+    <!-- 备注输入 -->
+    <view class="form-item">
+      <view class="form-label">备注 (选填)</view>
+      <textarea bindinput="onNotesInput" value="{{notes}}" placeholder="输入运动备注信息" class="textarea-control" maxlength="200"></textarea>
+    </view>
+  </view>
+  
+  <!-- 按钮区域 -->
+  <view class="buttons-container">
+    <button class="btn-save" bindtap="submitRecord" disabled="{{submitting || !selectedExerciseType}}">
+      {{submitting ? '保存中...' : '保存运动记录'}}
+    </button>
+    <button class="btn-view" bindtap="navigateToRecords">
+      查看历史记录
+    </button>
+  </view>
+</view> 

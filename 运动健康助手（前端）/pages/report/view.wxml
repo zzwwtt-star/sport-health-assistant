@@ -1,0 +1,63 @@
+<!--pages/report/view.wxml-->
+<view class="container">
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <view class="loading-text">{{isStreaming ? generationStatus : '报告加载中...'}}</view>
+    
+    <!-- 流式生成进度条 -->
+    <block wx:if="{{isStreaming}}">
+      <view class="progress-container">
+        <view class="progress-bar">
+          <view class="progress-fill" style="width: {{generationProgress}}%;"></view>
+        </view>
+        <view class="progress-text">{{generationProgress}}%</view>
+      </view>
+      
+      <!-- 实时预览 -->
+      <view wx:if="{{reportContent}}" class="stream-preview" id="streamPreview">
+        <view class="preview-title">实时预览：</view>
+        <scroll-view scroll-y="true" class="preview-scroll" scroll-into-view="{{lastContentId}}" scroll-with-animation="true">
+          <rich-text class="preview-content" nodes="{{reportContent}}" id="previewContent"></rich-text>
+        </scroll-view>
+      </view>
+    </block>
+    
+    <view class="loading-tip">{{isStreaming ? '报告正在生成中，您可以实时查看内容' : '首次生成报告可能需要较长时间，请耐心等待'}}</view>
+  </view>
+  
+  <!-- 错误提示 -->
+  <view class="error-container" wx:elif="{{error}}">
+    <icon type="warn" size="64" color="#ff6b6b"></icon>
+    <view class="error-text">{{error}}</view>
+    <view class="error-tip" wx:if="{{errorDetail}}">{{errorDetail}}</view>
+    <view class="error-suggestion">请确保您有足够的运动记录数据，或者稍后再试</view>
+    <view class="action-btns">
+      <button class="retry-btn" bindtap="retryGenerate">重新尝试生成报告</button>
+      <button class="back-btn" bindtap="goBack">返回</button>
+    </view>
+  </view>
+  
+  <!-- 报告内容 -->
+  <view class="report-container" wx:else>
+    <view class="report-date">
+      <text>运动健康报告</text>
+      <text class="date">{{currentDate}}</text>
+    </view>
+    
+    <!-- 使用rich-text解析markdown格式的报告内容 -->
+    <rich-text class="report-content" nodes="{{reportContent}}"></rich-text>
+    
+    <!-- 报告ID (如果有) -->
+    <view class="report-id" wx:if="{{reportId}}">
+      <text class="report-id-text">报告编号: {{reportId}}</text>
+    </view>
+    
+    <!-- 底部操作按钮 -->
+    <view class="report-actions">
+      <button class="action-btn refresh" bindtap="retryGenerate">
+        <text>重新生成</text>
+      </button>
+    </view>
+  </view>
+</view> 

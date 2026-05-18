@@ -1,0 +1,394 @@
+/* 历史记录页面容器 */
+.history-container {
+  min-height: 100vh;
+  background-color: #f8f8f8;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* 页面标题 */
+.page-header {
+  padding: 30rpx 30rpx 20rpx;
+  background: linear-gradient(180deg, #f7f9fc 0%, #f8f8f8 100%);
+  border-bottom: 1rpx solid #eee;
+}
+
+.page-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 加载状态 */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 400rpx;
+}
+
+.loading-icon {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #f3f3f3;
+  border-top: 4rpx solid #1aad19;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  color: #999;
+}
+
+/* 空状态 */
+.empty-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 50rpx;
+}
+
+.empty-icon-placeholder {
+  width: 160rpx;
+  height: 160rpx;
+  background-color: #f0f0f0;
+  border-radius: 50%;
+  margin-bottom: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.empty-icon-inner {
+  width: 80rpx;
+  height: 120rpx;
+  border: 6rpx solid #ddd;
+  border-radius: 16rpx;
+  position: relative;
+}
+
+.empty-icon-inner::before {
+  content: '';
+  position: absolute;
+  width: 40rpx;
+  height: 6rpx;
+  background-color: #ddd;
+  top: 30rpx;
+  left: 20rpx;
+  border-radius: 3rpx;
+}
+
+.empty-icon-inner::after {
+  content: '';
+  position: absolute;
+  width: 40rpx;
+  height: 6rpx;
+  background-color: #ddd;
+  top: 50rpx;
+  left: 20rpx;
+  border-radius: 3rpx;
+}
+
+.empty-title {
+  font-size: 34rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+  font-weight: 500;
+}
+
+.empty-subtitle {
+  font-size: 28rpx;
+  color: #999;
+  text-align: center;
+}
+
+/* 记录列表滚动区域 */
+.records-scroll {
+  flex: 1;
+  height: calc(100vh - 120rpx);
+}
+
+/* 记录列表 */
+.records-list {
+  padding: 20rpx 30rpx;
+}
+
+/* 日期分组 */
+.date-group {
+  margin-bottom: 40rpx;
+}
+
+.date-header {
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.date-tag {
+  font-size: 28rpx;
+  color: #666;
+  font-weight: 500;
+  background-color: #e6f7e6;
+  padding: 8rpx 20rpx;
+  border-radius: 20rpx;
+  display: inline-block;
+}
+
+/* 记录卡片 */
+.record-card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.record-content {
+  width: 100%;
+}
+
+.record-content:active {
+  opacity: 0.7;
+}
+
+.record-top {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-right: 40rpx; /* 为删除按钮留出空间 */
+}
+
+.type-and-time {
+  flex: 1;
+}
+
+.record-type-container {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.record-type-icon {
+  width: 40rpx;
+  height: 40rpx;
+  margin-right: 12rpx;
+  border-radius: 6rpx;
+  background-color: #f5f5f5;
+}
+
+.record-type {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.record-time {
+  font-size: 26rpx;
+  color: #888;
+}
+
+.record-arrow {
+  width: 16rpx;
+  height: 16rpx;
+  border-top: 3rpx solid #bbb;
+  border-right: 3rpx solid #bbb;
+  transform: rotate(45deg);
+  margin-left: 20rpx;
+}
+
+/* 记录元数据 */
+.record-meta {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  margin-right: 40rpx;
+  margin-bottom: 10rpx;
+}
+
+.meta-icon {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 10rpx;
+  position: relative;
+}
+
+.duration-icon::before {
+  content: '';
+  position: absolute;
+  width: 32rpx;
+  height: 32rpx;
+  border: 3rpx solid #1aad19;
+  border-radius: 50%;
+  top: 0;
+  left: 0;
+}
+
+.duration-icon::after {
+  content: '';
+  position: absolute;
+  width: 12rpx;
+  height: 2rpx;
+  background-color: #1aad19;
+  top: 18rpx;
+  left: 18rpx;
+  transform-origin: 0 50%;
+  transform: rotate(90deg);
+}
+
+.calorie-icon {
+  background-color: #ff5252;
+  mask-size: 28rpx;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: 28rpx;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 3v18M3 12h18' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M12 3v18M3 12h18' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.distance-icon::before {
+  content: '';
+  position: absolute;
+  width: 32rpx;
+  height: 16rpx;
+  background-color: #4e8df7;
+  border-radius: 3rpx;
+  top: 10rpx;
+  left: 2rpx;
+}
+
+.meta-value {
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 记录备注 */
+.record-notes {
+  padding-top: 0;
+}
+
+.notes-text {
+  font-size: 26rpx;
+  color: #888;
+  line-height: 1.5;
+}
+
+/* 加载更多 */
+.loading-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 0;
+  height: 40rpx;
+}
+
+.loading-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background-color: #ccc;
+  margin: 0 6rpx;
+  animation: dot-bounce 1.4s infinite ease-in-out both;
+}
+
+.loading-dot:nth-child(1) {
+  animation-delay: -0.32s;
+}
+
+.loading-dot:nth-child(2) {
+  animation-delay: -0.16s;
+}
+
+@keyframes dot-bounce {
+  0%, 80%, 100% { transform: scale(0); } 
+  40% { transform: scale(1.0); }
+}
+
+/* 已加载全部 */
+.no-more-data {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 0;
+  color: #999;
+}
+
+.divider {
+  height: 1rpx;
+  width: 80rpx;
+  background-color: #ddd;
+}
+
+.no-more-text {
+  font-size: 24rpx;
+  margin: 0 20rpx;
+  color: #999;
+}
+
+/* 底部安全区 */
+.safe-bottom {
+  height: 40rpx;
+}
+
+.delete-icon {
+  width: 44rpx;
+  height: 44rpx;
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  background-color: rgba(255, 77, 79, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8rpx;
+  z-index: 2;
+}
+
+.delete-icon::before,
+.delete-icon::after {
+  content: '';
+  position: absolute;
+  width: 24rpx;
+  height: 4rpx;
+  background-color: #ff4d4f;
+  top: 50%;
+  left: 50%;
+  transform-origin: center;
+}
+
+.delete-icon:active {
+  background-color: rgba(255, 77, 79, 0.3);
+  transform: scale(1.1);
+}
+
+.delete-icon::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.delete-icon::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+} 

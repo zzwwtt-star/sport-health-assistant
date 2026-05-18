@@ -1,0 +1,53 @@
+<!--pages/profile/myinfo/myinfo.wxml-->
+<view class="my-info-container">
+  <view class="header">
+    <view class="title">我的信息</view>
+    <view class="subtitle">编辑您的个人资料和健康信息</view>
+  </view>
+
+  <view class="avatar-section">
+    <view class="avatar-container" bindtap="chooseAvatar">
+      <image class="avatar" src="{{userInfo.avatar || '/static/images/default-avatar.png'}}" mode="aspectFill" binderror="onImageError"></image>
+    </view>
+    <text class="avatar-hint">点击修改头像</text>
+  </view>
+
+  <view class="form-container">
+    <view class="form-item">
+      <view class="form-label">用户名</view>
+      <input class="form-input" value="{{userInfo.username}}" placeholder="请输入您的用户名" bindinput="onUsernameInput" />
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">性别</view>
+      <picker class="form-picker" bindchange="onGenderChange" value="{{genderIndex}}" range="{{genderOptions}}">
+        <view class="picker-value">{{userInfo.gender}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">年龄</view>
+      <picker class="form-picker" mode="selector" bindchange="onAgeChange" value="{{ageIndex}}" range="{{ageArray}}">
+        <view class="picker-value">{{userInfo.age}}岁</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">身高</view>
+      <picker class="form-picker" mode="selector" bindchange="onHeightChange" value="{{heightIndex}}" range="{{heightArray}}">
+        <view class="picker-value">{{userInfo.height}}cm</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">体重</view>
+      <picker class="form-picker" mode="selector" bindchange="onWeightChange" value="{{weightIndex}}" range="{{weightArray}}">
+        <view class="picker-value">{{userInfo.weight}}kg</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="action-buttons">
+    <button class="submit-btn" bindtap="submitForm">保存信息</button>
+  </view>
+</view> 

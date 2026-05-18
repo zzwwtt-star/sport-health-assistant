@@ -1,0 +1,108 @@
+<view class="history-container">
+  <!-- 加载状态 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="loading-icon"></view>
+    <text class="loading-text">加载数据中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-container" wx:if="{{!loading && records.length === 0}}">
+    <view class="empty-icon-placeholder">
+      <view class="empty-icon-inner"></view>
+    </view>
+    <text class="empty-title">暂无运动记录</text>
+    <text class="empty-subtitle">快去记录你的第一次运动成果吧！</text>
+  </view>
+
+  <!-- 记录列表 -->
+  <scroll-view 
+    scroll-y="{{true}}" 
+    class="records-scroll" 
+    wx:if="{{!loading && records.length > 0}}"
+    lower-threshold="100"
+    bindscrolltolower="onReachBottom"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onPullDownRefresh"
+    refresher-background="#f6f6f6"
+  >
+    <view class="records-list">
+      <block wx:for="{{records}}" wx:key="date">
+        <!-- 日期分组 -->
+        <view class="date-group">
+          <view class="date-header">
+            <view class="date-tag">{{item.dateLabel}}</view>
+          </view>
+          
+          <!-- 分组下的记录列表 -->
+          <view class="record-items">
+            <block wx:for="{{item.records}}" wx:for-item="record" wx:key="id" wx:for-index="recordIndex">
+              <view class="record-card">
+                <!-- 删除按钮 -->
+                <view class="delete-icon" bindtap="handleDeleteClick" data-id="{{record.id}}"></view>
+                
+                <view class="record-content">
+                  <view class="record-top">
+                    <view class="type-and-time">
+                      <view class="record-type-container">
+                        <image 
+                          class="record-type-icon" 
+                          src="{{record.exercise_type_icon || '/static/images/default-avatar.png'}}" 
+                          mode="aspectFit" 
+                          binderror="onImageError" 
+                          data-type="exercise-icon"
+                          data-group-index="{{index}}"
+                          data-index="{{recordIndex}}"
+                        ></image>
+                        <view class="record-type">{{record.exercise_type_name}}</view>
+                      </view>
+                      <view class="record-time">{{record.timeRange}}</view>
+                    </view>
+                  </view>
+                  
+                  <view class="record-meta">
+                    <view class="meta-item">
+                      <view class="meta-icon duration-icon"></view>
+                      <text class="meta-value">{{record.duration}}分钟</text>
+                    </view>
+                    
+                    <view class="meta-item">
+                      <view class="meta-icon calorie-icon"></view>
+                      <text class="meta-value">{{record.calories}}千卡</text>
+                    </view>
+                    
+                    <view class="meta-item" wx:if="{{record.distance > 0}}">
+                      <view class="meta-icon distance-icon"></view>
+                      <text class="meta-value">{{record.distance}}公里</text>
+                    </view>
+                  </view>
+                  
+                  <view class="record-notes" wx:if="{{record.notes}}">
+                    <text class="notes-text">{{record.notes}}</text>
+                  </view>
+                </view>
+              </view>
+            </block>
+          </view>
+        </view>
+      </block>
+      
+      <!-- 加载更多状态 -->
+      <view class="loading-more" wx:if="{{loadingMore}}">
+        <view class="loading-dot"></view>
+        <view class="loading-dot"></view>
+        <view class="loading-dot"></view>
+      </view>
+      
+      <!-- 已加载全部状态 -->
+      <view class="no-more-data" wx:if="{{!loadingMore && !hasMore && records.length > 0}}">
+        <view class="divider"></view>
+        <text class="no-more-text">已经到底啦</text>
+        <view class="divider"></view>
+      </view>
+
+      <!-- 底部安全距离 -->
+      <view class="safe-bottom"></view>
+    </view>
+  </scroll-view>
+</view> 

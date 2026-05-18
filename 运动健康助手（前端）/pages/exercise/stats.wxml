@@ -1,0 +1,228 @@
+<!--pages/exercise/stats.wxml-->
+<view class="container">
+  <!-- 时间范围选择 -->
+  <view class="time-range-selector">
+    <view class="time-tabs">
+      <view 
+        class="time-tab {{activeTimeRange === 'day' ? 'active' : ''}}" 
+        bindtap="switchTimeRange" 
+        data-range="day">日</view>
+      <view 
+        class="time-tab {{activeTimeRange === 'week' ? 'active' : ''}}" 
+        bindtap="switchTimeRange" 
+        data-range="week">周</view>
+      <view 
+        class="time-tab {{activeTimeRange === 'month' ? 'active' : ''}}" 
+        bindtap="switchTimeRange" 
+        data-range="month">月</view>
+    </view>
+    <view class="date-picker-wrapper">
+      <view class="date-navigation" bindtap="navigateDate" data-direction="prev">
+        <view class="nav-arrow prev"></view>
+      </view>
+      <view class="date-range" bindtap="showDatePicker">{{dateRange}}</view>
+      <view class="date-navigation" bindtap="navigateDate" data-direction="next">
+        <view class="nav-arrow next"></view>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="main-loading">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载数据中...</text>
+  </view>
+
+  <!-- 无数据显示 -->
+  <view wx:elif="{{!hasData}}" class="no-data">
+    <image class="no-data-image" src="/static/images/no-data.png" mode="aspectFit"></image>
+    <view class="no-data-text">暂无运动数据</view>
+    <view class="no-data-tip">快去记录一次运动吧！</view>
+    <button class="record-btn" bindtap="goToRecordExercise">立即记录</button>
+  </view>
+  
+  <view wx:else class="stats-content">
+    <!-- 数据摘要 -->
+    <view class="stats-summary">
+      <view class="summary-row">
+        <view class="summary-item">
+          <view class="summary-value">{{statsSummary.totalDuration}}</view>
+          <view class="summary-label">总时长(分钟)</view>
+        </view>
+        <view class="summary-item">
+          <view class="summary-value">{{statsSummary.totalCalories}}</view>
+          <view class="summary-label">总卡路里(千卡)</view>
+        </view>
+        <view class="summary-item">
+          <view class="summary-value">{{statsSummary.exerciseCount || 0}}</view>
+          <view class="summary-label">运动次数</view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 目标完成度 -->
+    <view class="goals-progress">
+      <view class="section-header">
+        <view class="section-title">目标完成度</view>
+        <view class="section-subtitle">{{activeTimeRange === 'day' ? '今日' : activeTimeRange === 'week' ? '本周' : '本月'}}目标达成情况</view>
+      </view>
+      <view class="progress-bars">
+        <view class="progress-item">
+          <view class="progress-info">
+            <view class="progress-label">时长目标</view>
+            <view class="progress-values">
+              <text class="current-value">{{statsSummary.currentDuration || 0}}分钟</text>
+              <text class="total-value">/{{statsSummary.targetDuration || 0}}分钟</text>
+            </view>
+          </view>
+          <view class="progress-bg">
+            <view class="progress-fill" style="width: {{statsSummary.durationProgress}}%;"></view>
+          </view>
+          <view class="progress-value">{{statsSummary.durationProgress}}%</view>
+        </view>
+        
+        <view class="progress-item">
+          <view class="progress-info">
+            <view class="progress-label">卡路里目标</view>
+            <view class="progress-values">
+              <text class="current-value">{{statsSummary.currentCalories || 0}}千卡</text>
+              <text class="total-value">/{{statsSummary.targetCalories || 0}}千卡</text>
+            </view>
+          </view>
+          <view class="progress-bg">
+            <view class="progress-fill calories" style="width: {{statsSummary.caloriesProgress}}%;"></view>
+          </view>
+          <view class="progress-value">{{statsSummary.caloriesProgress}}%</view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 图表区域 -->
+    <view class="charts-area">
+      <!-- 运动时长图表 -->
+      <view class="chart-card">
+        <view class="section-header">
+          <view class="section-title">运动时长趋势</view>
+          <view class="chart-legend">
+            <view class="legend-item">
+              <view class="legend-color duration"></view>
+              <view class="legend-label">每日时长</view>
+            </view>
+          </view>
+        </view>
+        <view class="chart-container">
+          <ec-canvas wx:if="{{chartReady && !loading && chartData.durationSeries.length > 0}}" 
+                    id="durationChart" 
+                    canvas-id="durationCanvas" 
+                    ec="{{ durationChartEc }}"
+                    lazyLoad="{{true}}"
+                    force-use-old-canvas="{{false}}"></ec-canvas>
+          <view wx:else class="chart-loading">
+            <view class="loading-spinner"></view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 卡路里图表 -->
+      <view class="chart-card">
+        <view class="section-header">
+          <view class="section-title">卡路里消耗统计</view>
+          <view class="chart-legend">
+            <view class="legend-item">
+              <view class="legend-color calories"></view>
+              <view class="legend-label">每日消耗</view>
+            </view>
+          </view>
+        </view>
+        <view class="chart-container">
+          <ec-canvas wx:if="{{chartReady && !loading && chartData.caloriesSeries.length > 0}}" 
+                    id="caloriesChart" 
+                    canvas-id="caloriesCanvas" 
+                    ec="{{ caloriesChartEc }}"
+                    lazyLoad="{{true}}"
+                    force-use-old-canvas="{{false}}"></ec-canvas>
+          <view wx:else class="chart-loading">
+            <view class="loading-spinner"></view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 运动类型分布图表 -->
+      <view class="chart-card">
+        <view class="section-header">
+          <view class="section-title">运动类型分布</view>
+        </view>
+        <view class="chart-container pie-chart">
+          <ec-canvas wx:if="{{chartReady && !loading && chartData.typeSeries.length > 0}}" 
+                    id="typeChart" 
+                    canvas-id="typeCanvas" 
+                    ec="{{ typeChartEc }}"
+                    lazyLoad="{{true}}"
+                    force-use-old-canvas="{{false}}"></ec-canvas>
+          <view wx:else class="chart-loading">
+            <view class="loading-spinner"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 生成报告按钮 -->
+    <view class="report-btn-area">
+      <button 
+        class="report-btn {{reportGenerating ? 'disabled' : ''}}" 
+        bindtap="generateReport" 
+        disabled="{{reportGenerating}}">
+        {{reportGenerating ? '生成中...' : '生成运动报告'}}
+      </button>
+    </view>
+  </view>
+</view> 
+
+<!-- 日期选择器弹窗 -->
+<view class="date-picker-modal" wx:if="{{showDatePickerModal}}">
+  <view class="date-picker-mask" bindtap="closeDatePicker"></view>
+  <view class="date-picker-container">
+    <!-- 日期选择器主体 - 显示选中的日期 -->
+    <view class="selected-date-display">
+      <text>{{datePickerYear}}年{{datePickerMonth}}月{{datePickerDay}}日</text>
+    </view>
+    
+    <!-- 日期选择器 -->
+    <view class="date-picker-selector">
+      <view class="year-month-selector">
+        <view class="column-container">
+          <view class="column-header">年</view>
+          <picker-view class="year-picker" value="{{[datePickerYear-2023]}}" bindchange="selectYear">
+            <picker-view-column>
+              <view wx:for="{{5}}" wx:key="index" class="picker-item">{{2023 + index}}年</view>
+            </picker-view-column>
+          </picker-view>
+        </view>
+        
+        <view class="column-container">
+          <view class="column-header">月</view>
+          <picker-view class="month-picker" value="{{[datePickerMonth-1]}}" bindchange="selectMonth">
+            <picker-view-column>
+              <view wx:for="{{12}}" wx:key="index" class="picker-item">{{index + 1}}月</view>
+            </picker-view-column>
+          </picker-view>
+        </view>
+        
+        <view class="column-container">
+          <view class="column-header">日</view>
+          <picker-view class="day-picker" value="{{[datePickerDay-1]}}" bindchange="selectDay">
+            <picker-view-column>
+              <view wx:for="{{31}}" wx:key="index" class="picker-item">{{index + 1}}日</view>
+            </picker-view-column>
+          </picker-view>
+        </view>
+      </view>
+      
+      <!-- 操作按钮 -->
+      <view class="picker-actions">
+        <view class="picker-btn cancel" bindtap="closeDatePicker">取消</view>
+        <view class="picker-btn confirm" bindtap="confirmDateSelection">确定</view>
+      </view>
+    </view>
+  </view>
+</view> 
